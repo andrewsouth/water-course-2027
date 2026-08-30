@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BYU Winter 2027 course and international study experience: GEOGLOWS, the SERVIR Global Collaborative, and serious games for water-security decisions.">
+<title>International Challenges in Water Resources</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #F6FAFB;
+    --surface: #FFFFFF;
+    --surface-2: #EDF4F7;
+    --ink: #122B3A;
+    --ink-soft: #3D5866;
+    --ink-faint: #6B8492;
+    --river: #1273A6;
+    --river-deep: #0C5478;
+    --glacier: #B9D6E4;
+    --hairline: #D9E5EB;
+    --amber: #C08A2E;
+    --amber-soft: #F4E8D2;
+    --chip-bg: #E3EEF4;
+    --hero-grad: linear-gradient(180deg, #EAF3F7 0%, #F6FAFB 100%);
+    --shadow: 0 1px 2px rgba(18,43,58,.06), 0 8px 24px rgba(18,43,58,.07);
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0A1922;
+      --surface: #10222E;
+      --surface-2: #16303F;
+      --ink: #DCE9EF;
+      --ink-soft: #A8C0CC;
+      --ink-faint: #7C97A5;
+      --river: #4FA9D8;
+      --river-deep: #7FC3E8;
+      --glacier: #2A4A5E;
+      --hairline: #22394A;
+      --amber: #D9A44E;
+      --amber-soft: #33301F;
+      --chip-bg: #1A3341;
+      --hero-grad: linear-gradient(180deg, #0D2230 0%, #0A1922 100%);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0A1922;
+    --surface: #10222E;
+    --surface-2: #16303F;
+    --ink: #DCE9EF;
+    --ink-soft: #A8C0CC;
+    --ink-faint: #7C97A5;
+    --river: #4FA9D8;
+    --river-deep: #7FC3E8;
+    --glacier: #2A4A5E;
+    --hairline: #22394A;
+    --amber: #D9A44E;
+    --amber-soft: #33301F;
+    --chip-bg: #1A3341;
+    --hero-grad: linear-gradient(180deg, #0D2230 0%, #0A1922 100%);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Public Sans', 'Segoe UI', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Newsreader', Georgia, serif; text-wrap: balance; margin: 0; }
+  a { color: var(--river); }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  a.org {
+    color: inherit; text-decoration: underline;
+    text-decoration-color: var(--glacier); text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a.org:hover { color: var(--river); text-decoration-color: var(--river); }
+  .panel a, .rcard .game a { color: var(--river); text-underline-offset: 2px; }
+
+  .draftbar {
+    background: var(--amber-soft);
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .draftbar .mono { color: var(--amber); font-weight: 600; letter-spacing: .06em; }
+
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 20px;
+    overflow-x: auto;
+  }
+  nav.top .brand {
+    font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 17px;
+    margin-right: 12px; white-space: nowrap; color: var(--ink); text-decoration: none;
+  }
+  nav.top a.nl {
+    color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 5px 10px; border-radius: 6px; white-space: nowrap;
+  }
+  nav.top a.nl:hover, nav.top a.nl:focus-visible { background: var(--surface-2); color: var(--ink); outline: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; }
+
+  header.hero { background: var(--hero-grad); border-bottom: 1px solid var(--hairline); }
+  .hero-inner { padding: 64px 0 0; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--river);
+  }
+  h1.title {
+    font-size: clamp(38px, 6vw, 64px); font-weight: 600; line-height: 1.06;
+    letter-spacing: -0.01em; margin: 14px 0 18px; max-width: 15ch;
+  }
+  .thesis { font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft); max-width: 58ch; margin: 0 0 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip {
+    background: var(--chip-bg); color: var(--ink); border: 1px solid var(--hairline);
+    border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 600;
+  }
+  .chip .mono { color: var(--river); font-weight: 600; }
+  #ensemble { display: block; width: 100%; height: 190px; margin-top: 8px; }
+  .canvas-cap {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint);
+    padding: 0 0 14px; letter-spacing: .04em;
+  }
+
+  section { padding: 64px 0 8px; }
+  .sec-eyebrow { display: block; margin-bottom: 10px; }
+  h2.sec {
+    font-size: clamp(27px, 3.6vw, 38px); font-weight: 600; line-height: 1.12;
+    margin-bottom: 16px; max-width: 24ch;
+  }
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 66ch; margin: 0 0 26px; }
+  p { max-width: 66ch; }
+
+  .flowchain { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin: 26px 0 10px; }
+  .flowstep {
+    flex: 1 1 150px; min-width: 150px; background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 14px 14px 12px; position: relative; box-shadow: var(--shadow);
+  }
+  .flowstep .fs-k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--river); font-weight: 600; }
+  .flowstep .fs-t { font-weight: 700; font-size: 15px; margin: 4px 0 3px; }
+  .flowstep .fs-d { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+    padding: 16px 16px 13px; box-shadow: var(--shadow);
+  }
+  .stat .n { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--river); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat .l { font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.4; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 26px 0; }
+  .rcard {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 22px 22px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    border-top: 3px solid var(--river);
+  }
+  .rcard h3 { font-size: 23px; font-weight: 600; }
+  .rcard .kv { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+  .rcard .kv b { color: var(--ink); }
+  .rcard .game {
+    background: var(--surface-2); border-radius: 8px; padding: 10px 12px; font-size: 14px;
+    line-height: 1.5; color: var(--ink-soft);
+  }
+  .rcard .game b { color: var(--ink); }
+  .tag { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--river); font-weight: 600; }
+
+  .outcomes { counter-reset: oc; display: grid; gap: 14px; margin: 26px 0; max-width: 760px; }
+  .outcome {
+    display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .outcome .num {
+    font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--river);
+    line-height: 1; min-width: 34px;
+  }
+  .outcome .txt b { display: block; margin-bottom: 2px; }
+  .outcome .txt { font-size: 15px; color: var(--ink-soft); }
+  .outcome .txt b { color: var(--ink); font-size: 16px; }
+
+  .phases { display: grid; gap: 12px; margin: 26px 0; }
+  details.phase {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  details.phase summary {
+    cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 14px;
+    padding: 16px 20px; font-weight: 600;
+  }
+  details.phase summary::-webkit-details-marker { display: none; }
+  details.phase summary .ph-k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--river); font-weight: 600; letter-spacing: .08em; white-space: nowrap; }
+  details.phase summary .ph-t { font-size: 17px; }
+  details.phase summary .ph-d { margin-left: auto; font-size: 13px; color: var(--ink-faint); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  details.phase[open] summary { border-bottom: 1px solid var(--hairline); }
+  .ph-body { padding: 6px 20px 16px; }
+  .ph-body table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .ph-body td { padding: 6px 10px 6px 0; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+  .ph-body tr:last-child td { border-bottom: none; }
+  .ph-body td.d { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-faint); white-space: nowrap; padding-top: 8px; }
+  .ph-body td.milestone { color: var(--ink); font-weight: 600; }
+  .ph-body td.off { color: var(--ink-faint); font-style: italic; }
+  .tablewrap { overflow-x: auto; }
+
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 26px 0; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .panel h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; color: var(--ink-soft); }
+  .panel li { margin-bottom: 7px; }
+  .panel li b { color: var(--ink); }
+  .panel.amberline { border-top: 3px solid var(--amber); }
+  .panel.riverline { border-top: 3px solid var(--river); }
+
+  .partnerrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 24px 0; }
+  .partner {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .partner .p-n { font-weight: 700; font-size: 15px; }
+  .partner .p-w { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); letter-spacing: .04em; margin-bottom: 4px; }
+  .partner .p-d { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  .peoplegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 24px 0; }
+  .person { background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px; padding: 13px 16px; box-shadow: var(--shadow); }
+  .person .p-n { font-weight: 700; font-size: 15px; }
+  .person .p-r { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  .cta {
+    margin: 40px 0 0; background: var(--surface-2); border: 1px solid var(--hairline);
+    border-radius: 14px; padding: 28px 28px 24px;
+  }
+  .cta h3 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+  .cta p { color: var(--ink-soft); font-size: 16px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--hairline); padding: 28px 0 44px; font-size: 14px; color: var(--ink-faint); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+
+  .quiet { color: var(--ink-faint); font-size: 14px; }
+</style>
+</head>
+<body>
+
+
+<div class="draftbar"><span class="mono">WORKING DRAFT</span> · For co-director review · Not yet for distribution to hubs or students</div>
+
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="#top">Water 2027</a>
+  <a class="nl" href="#mission">Mission</a>
+  <a class="nl" href="#course">The Course</a>
+  <a class="nl" href="#regions">Regions</a>
+  <a class="nl" href="#partners">Partners</a>
+  <a class="nl" href="#semester">Semester</a>
+  <a class="nl" href="#deliverables">Deliverables</a>
+  <a class="nl" href="#travel">Travel</a>
+  <a class="nl" href="#people">People</a>
+  <a class="nl" href="#students">For Students</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">BYU · Winter 2027 · Course + International Study Experience</span>
+    <h1 class="title">International Challenges in Water Resources</h1>
+    <p class="thesis">Every river on Earth now has a daily forecast, free for the world to use. The hard problem is the last mile: moving from a global forecast to a local decision that protects people. This course takes on that whole chain.</p>
+    <div class="chips">
+      <span class="chip">Bangkok <span class="mono">·</span> Thailand</span>
+      <span class="chip">Accra <span class="mono">·</span> Ghana</span>
+      <span class="chip">San José <span class="mono">·</span> Costa Rica</span>
+      <span class="chip">3 credits <span class="mono">·</span> MWF 4:00</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <canvas id="ensemble" aria-label="An ensemble streamflow forecast: one observed line becoming a fan of 51 possible futures"></canvas>
+    <div class="canvas-cap">85-year retrospective → today → 51-member ensemble forecast · the moment a decision has to be made</div>
+  </div>
+</header>
+
+<main>
+  <section id="mission">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">Why this exists</span>
+      <h2 class="sec">A mission chain, from global forecasts to human flourishing</h2>
+      <p class="lede">Floods and droughts fall hardest on the places least equipped to prepare. The <a class="org" href="https://www.geoglows.org/" target="_blank" rel="noopener">GEOGLOWS River Forecast System</a>, built and operated at BYU, removed the information constraint. What remains is trust, capacity, and institutions — and that is where this course works.</p>
+      <div class="flowchain">
+        <div class="flowstep"><span class="fs-k">Mission</span><div class="fs-t">BYU &amp; its sponsor</div><div class="fs-d">A university built for learning and service, sponsored by a church whose humanitarian work reached 196 countries last year — with clean water a standing priority.</div></div>
+        <div class="flowstep"><span class="fs-k">Science</span><div class="fs-t"><a class="org" href="https://www.geoglows.org/" target="_blank" rel="noopener">GEOGLOWS</a></div><div class="fs-d">Daily ensemble forecasts for ~7 million river reaches, plus an 85-year retrospective. Open, free, and used 40M+ times a year.</div></div>
+        <div class="flowstep"><span class="fs-k">Investment</span><div class="fs-t">Google.org</div><div class="fs-d">A <a href="https://engineering.byu.edu/news/google-awards-3-5-million-grant-to-byu-hydrologist-to-continue-providing-data-that-saves-and-improves-lives" target="_blank" rel="noopener">$3.5M grant</a> (Nov 2025) to sustain the service, grow its impact, and fund student work exactly like this program.</div></div>
+        <div class="flowstep"><span class="fs-k">Network</span><div class="fs-t"><a class="org" href="https://www.servirglobal.net/" target="_blank" rel="noopener">SERVIR Global Collaborative</a></div><div class="fs-d">The regionally owned alliance of hubs that co-develop Earth-observation services with the agencies of 50+ countries.</div></div>
+        <div class="flowstep"><span class="fs-k">Decisions</span><div class="fs-t">National agencies</div><div class="fs-d">Met services, water ministries, and disaster managers who issue the warnings and allocations that protect communities.</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">~7M</div><div class="l">river reaches forecast daily</div></div>
+        <div class="stat"><div class="n">51</div><div class="l">ensemble members per forecast</div></div>
+        <div class="stat"><div class="n">15-day</div><div class="l">forecast horizon, 85-year retrospective</div></div>
+        <div class="stat"><div class="n">$0</div><div class="l">cost to any country, agency, or person</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="course">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">The course</span>
+      <h2 class="sec">One cohort, two kinds of expertise, one serious game</h2>
+      <p class="lede">Engineers who know water and social-impact students who know people take the same course, because the problem requires both. The centerpiece is a serious game: a facilitated exercise in which the officials who issue and act on water-security decisions play through a realistic event using live forecast tools — under time pressure, with incomplete information, and with consequences that follow.</p>
+      <div class="twocol">
+        <div class="panel riverline">
+          <h3>The technical thread</h3>
+          <ul>
+            <li>Eight sessions of <b>GEOGLOWS training</b>: the platform, the retrospective, ensembles and uncertainty, data access, bias correction and validation, and status products.</li>
+            <li>Three sessions on the <b>WMO's global initiatives</b>: <a href="https://wmo.int/activities/early-warnings-all" target="_blank" rel="noopener">Early Warnings for All</a>, <a href="https://wmo.int/activities/hydrosos" target="_blank" rel="noopener">HydroSOS</a>, and <a href="https://wmo.int/activities/wmo-hydrological-observing-system-whos" target="_blank" rel="noopener">WHOS</a> — the international machinery this work plugs into.</li>
+            <li>Monday technical clinics through March, building each team's real products.</li>
+          </ul>
+        </div>
+        <div class="panel riverline">
+          <h3>The social thread</h3>
+          <ul>
+            <li>The <a href="https://ballardcenter.byu.edu/" target="_blank" rel="noopener">Ballard Center</a>'s <b>Do Good. Better.</b> course and the Social Impact Cycle: love the problem before solving it.</li>
+            <li><b>Information Chain Analysis</b> from <a href="https://science.data.nasa.gov/earth-science-solution-co-development-toolkit/" target="_blank" rel="noopener">NASA's co-development toolkit</a>: map how a forecast becomes a decision, and find where the chain breaks.</li>
+            <li>Team studios: stakeholder mapping, actor characterization, logic models, and country research.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="outcomes">
+        <div class="outcome"><div class="num">1</div><div class="txt"><b>Find and interpret hydrological data</b>in GEOGLOWS and related platforms: forecasts, retrospectives, and the products built from them.</div></div>
+        <div class="outcome"><div class="num">2</div><div class="txt"><b>Conduct a social-focused analytical process</b>to apply technical tools for real stakeholders: problem context, stakeholder maps, actor characterization, and logic models.</div></div>
+        <div class="outcome"><div class="num">3</div><div class="txt"><b>Work across cultures, languages, and geographies</b>to provide real service for the benefit of others.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regions">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">Regional teams</span>
+      <h2 class="sec">Three regions, three games, one shared framework</h2>
+      <p class="lede">The class begins as one cohort and divides in early February into three regional teams of four to eight students. Faculty build a common gameplay framework; each team adapts it to its region's hydrology, institutions, and priorities — then delivers it in person.</p>
+      <div class="cards3">
+        <div class="rcard">
+          <span class="tag">Asia</span>
+          <h3>Flood early warning</h3>
+          <div class="game"><b>The game:</b> flood early-warning tools and flood mapping — playing out a warning chain the way Early Warnings for All imagines it.</div>
+          <div class="kv"><b>Hub partners:</b> <a class="org" href="https://www.icimod.org/" target="_blank" rel="noopener">ICIMOD</a> (Kathmandu) and <a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a> (Bangkok) — ADPC has already introduced GEOGLOWS to seven Thai national agencies.<br><b>Travel:</b> Bangkok, Thailand<br><b>Faculty lead:</b> Jim Nelson</div>
+        </div>
+        <div class="rcard">
+          <span class="tag">Central America</span>
+          <h3>Water supply &amp; allocation</h3>
+          <div class="game"><b>The game:</b> HydroSOS status-and-outlook products applied to surface water allocation — longer-range forecasts meeting water-supply decisions.</div>
+          <div class="kv"><b>Hub partner:</b> <a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a> (Turrialba) — an intergovernmental research campus with 13 member countries.<br><b>Travel:</b> San José, Costa Rica<br><b>Faculty lead:</b> Clifton Farnsworth, with James Halgren</div>
+        </div>
+        <div class="rcard">
+          <span class="tag">Africa</span>
+          <h3>Long-range trends &amp; groundwater</h3>
+          <div class="game"><b>The game:</b> HydroSOS plus groundwater mapping — longer-range trends supporting resilience decisions (flood mapping for resiliency planning also under consideration).</div>
+          <div class="kv"><b>Hub partners:</b> <a class="org" href="https://www.cse.sn/" target="_blank" rel="noopener">CSE</a> (Dakar), <a class="org" href="https://alliancebioversityciat.org/" target="_blank" rel="noopener">CIAT</a> (Nairobi), <a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a> (Accra).<br><b>Travel:</b> Accra, Ghana<br><b>Faculty lead:</b> to be confirmed</div>
+        </div>
+      </div>
+      <p class="quiet">Team assignments balance preference, skills, language, and project fit. Working languages across the hubs include English, Spanish, French, and Thai; language ability helps on some teams but is not required.</p>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">Partners &amp; institutions</span>
+      <h2 class="sec">The network the course works inside</h2>
+      <p class="lede">In 2025 the twenty-year NASA–USAID SERVIR program became the SERVIR Global Collaborative: an alliance of independent, regionally owned hubs, continuing the same mission under local leadership. That transition is not a footnote — it is the course's central lesson about local ownership, happening in real time.</p>
+      <div class="partnerrow">
+        <div class="partner"><div class="p-w">NETWORK</div><div class="p-n"><a class="org" href="https://www.servirglobal.net/" target="_blank" rel="noopener">SERVIR Global Collaborative</a></div><div class="p-d">Hub-led alliance across 50+ countries; <a href="https://sig-nal.org/" target="_blank" rel="noopener">SIG-NAL</a> serves as Global Secretariat. Water security is a core service domain.</div></div>
+        <div class="partner"><div class="p-w">HUB · ASIA</div><div class="p-n"><a class="org" href="https://www.icimod.org/" target="_blank" rel="noopener">ICIMOD</a></div><div class="p-d">Intergovernmental centre of 8 Himalayan countries. Its Streamflow Prediction Tool was co-developed with BYU; national forecasters in Nepal and Bangladesh use it operationally.</div></div>
+        <div class="partner"><div class="p-w">HUB · ASIA</div><div class="p-n"><a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a></div><div class="p-d">Treaty-based disaster preparedness center in Bangkok; ran SERVIR's Mekong and Southeast Asia programs; works with the Mekong River Commission on flood forecasting.</div></div>
+        <div class="partner"><div class="p-w">HUB · AMERICAS</div><div class="p-n"><a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a></div><div class="p-d">Tropical research and graduate campus in Costa Rica; hosted the launch of SERVIR Central America; deep watershed-management expertise.</div></div>
+        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://www.cse.sn/" target="_blank" rel="noopener">CSE</a></div><div class="p-d">Senegal's ecological monitoring centre; runs <a href="https://wendou.cse.sn/en" target="_blank" rel="noopener">WENDOU</a>, live satellite monitoring of 1,300+ pastoral water points; Green Climate Fund accredited.</div></div>
+        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a></div><div class="p-d">University of Ghana's remote sensing centre; SERVIR West Africa's land-use lead with a strong training track record.</div></div>
+        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://alliancebioversityciat.org/" target="_blank" rel="noopener">CIAT / Alliance</a></div><div class="p-d">The Alliance of Bioversity International and CIAT, partner institution for Eastern &amp; Southern Africa (Nairobi).</div></div>
+        <div class="partner"><div class="p-w">GLOBAL</div><div class="p-n"><a class="org" href="https://wmo.int/" target="_blank" rel="noopener">WMO</a></div><div class="p-d"><a href="https://wmo.int/activities/early-warnings-all" target="_blank" rel="noopener">Early Warnings for All</a> (universal coverage by end-2027), <a href="https://wmo.int/activities/hydrosos" target="_blank" rel="noopener">HydroSOS</a> (status &amp; outlooks — already integrating GEOGLOWS data), and <a href="https://wmo.int/activities/wmo-hydrological-observing-system-whos" target="_blank" rel="noopener">WHOS</a> (data exchange).</div></div>
+        <div class="partner"><div class="p-w">CAMPUS</div><div class="p-n"><a class="org" href="https://ballardcenter.byu.edu/" target="_blank" rel="noopener">Ballard Center for Social Impact</a></div><div class="p-d">BYU's home for social innovation; source of the Social Impact Cycle and the Do Good. Better. curriculum.</div></div>
+        <div class="partner"><div class="p-w">CAMPUS</div><div class="p-n"><a class="org" href="https://kennedy.byu.edu/" target="_blank" rel="noopener">Kennedy Center</a></div><div class="p-d">Administers all BYU international study programs: logistics, security, and finances, plus cultural preparation.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="semester">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">The semester</span>
+      <h2 class="sec">Forty-two sessions in four phases</h2>
+      <p class="lede">MWF 4:00–4:50 pm, January 6 to April 14, with Monday technical clinics through the team-studio weeks. Mission and social framing come first so the tools have a why; students play the faculty-built prototype game in week four so every later session has a destination; hub partnership calls begin in February and run twice monthly.</p>
+      <div class="phases">
+        <details class="phase" open>
+          <summary><span class="ph-k">PHASE 1</span><span class="ph-t">Foundations</span><span class="ph-d">Jan 6 – Jan 29</span></summary>
+          <div class="ph-body tablewrap"><table>
+            <tr><td class="d">Jan 6–8</td><td>Course launch: the mission chain · Global water challenges I (assign Do Good. Better.)</td></tr>
+            <tr><td class="d">Jan 11–15</td><td>Water challenges II: decisions under uncertainty · Social impact I: Love the Problem · International agencies in water governance</td></tr>
+            <tr><td class="d">Jan 20–22</td><td>The SERVIR story &amp; the Global Collaborative · What a serious game is</td></tr>
+            <tr><td class="d">Jan 25–29</td><td class="milestone">Play the prototype game · Debrief + Information Chain Analysis · GEOGLOWS I</td></tr>
+          </table></div>
+        </details>
+        <details class="phase">
+          <summary><span class="ph-k">PHASE 2</span><span class="ph-t">Technical core &amp; team formation</span><span class="ph-d">Feb 1 – Feb 19</span></summary>
+          <div class="ph-body tablewrap"><table>
+            <tr><td class="d">Feb 1–5</td><td>GEOGLOWS II–III (retrospective; ensembles &amp; uncertainty) · Social impact II. <b>Team assignments announced Feb 5</b></td></tr>
+            <tr><td class="d">Feb 8–12</td><td>GEOGLOWS IV (data access lab) · WMO I: Early Warnings for All · <b>Team kickoff — hub calls begin</b></td></tr>
+            <tr><td class="d">Feb 16–19</td><td>WMO II: HydroSOS · WMO III: WHOS · GEOGLOWS V (bias correction &amp; validation lab)</td></tr>
+          </table></div>
+        </details>
+        <details class="phase">
+          <summary><span class="ph-k">PHASE 3</span><span class="ph-t">Team studios + Monday clinics</span><span class="ph-d">Feb 22 – Mar 19</span></summary>
+          <div class="ph-body tablewrap"><table>
+            <tr><td class="d">Feb 22–26</td><td>GEOGLOWS VI: HydroSOS-style status products · Stakeholder mapping I–II</td></tr>
+            <tr><td class="d">Mar 1–5</td><td>GEOGLOWS VII: regional applications · Actor definitions &amp; characterization I–II</td></tr>
+            <tr><td class="d">Mar 8–12</td><td>GEOGLOWS VIII: team product clinic · Logic models I–II</td></tr>
+            <tr><td class="d">Mar 15–19</td><td class="milestone">Country &amp; regional research I–III · Problem context report + logic model due Mar 19</td></tr>
+          </table></div>
+        </details>
+        <details class="phase">
+          <summary><span class="ph-k">PHASE 4</span><span class="ph-t">Game build, dry runs &amp; departure</span><span class="ph-d">Mar 22 – Apr 14</span></summary>
+          <div class="ph-body tablewrap"><table>
+            <tr><td class="d">Mar 22–26</td><td>Game studios I–III: adapting the framework; scenarios and injects from real forecast data; roles, decisions, consequences</td></tr>
+            <tr><td class="d">Mar 29–Apr 2</td><td>Cultural intelligence &amp; travel security (Kennedy Center) · Game studio IV: facilitation</td></tr>
+            <tr><td class="d">Apr 5–9</td><td class="milestone">Dry runs I–III: teams cross-play each other's games, then revise</td></tr>
+            <tr><td class="d">Apr 12–14</td><td>Final packages to hubs · Pre-departure synthesis</td></tr>
+          </table></div>
+        </details>
+      </div>
+      <p class="quiet">No class Jan 18 (MLK Day) or Feb 15 (Presidents' Day; Tuesday Feb 16 runs a Monday schedule). Finals period (Apr 16–21) is reserved for travel logistics, not a written exam.</p>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">Deliverables</span>
+      <h2 class="sec">What every team produces</h2>
+      <div class="twocol">
+        <div class="panel amberline">
+          <h3>Ships no matter what</h3>
+          <ul>
+            <li><b>Problem context report</b> — built on the "Love the Problem" discipline; includes the stakeholder map and actor characterizations.</li>
+            <li><b>The serious game</b> — adapted from the shared faculty framework to the team's region and use case, with full gameplay materials.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Built alongside</h3>
+          <ul>
+            <li><b>Logic model</b> for the team's specific problem.</li>
+            <li><b>Process journal</b> — each team maps its own learning journey.</li>
+            <li><b>Presentation &amp; training materials</b> for in-country use, co-branded with the hubs and the Collaborative.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>In country</h3>
+          <ul>
+            <li>Daily individual journal.</li>
+            <li>Gameplay report from the delivered workshop.</li>
+            <li>Materials handed to hub partners for their continued use.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>After returning</h3>
+          <ul>
+            <li>After-action memo: what the hub asked for next, what remains, recommendations for 2028.</li>
+            <li>All materials archived in the program repository.</li>
+            <li>A campus showcase — documented by a BYU Communications team traveling with the program.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="quiet">Every game and teaching resource is shared with every hub, whatever region produced it. The quality bar is set by the hubs' needs: materials they can use to train their own stakeholders.</p>
+    </div>
+  </section>
+
+  <section id="travel">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">The travel experience</span>
+      <h2 class="sec">Deliver the workshop. Meet the people you built it for.</h2>
+      <p class="lede">April 27 to May 7, each team travels with its faculty lead to its region. The aspiration: the hub gathers its stakeholders — the agencies and officials it exists to support — and runs a training built around your game, with your team facilitating alongside hub staff. Then several days experiencing the country and culture, guided by your hosts.</p>
+      <p>You come home with sharper technical skills, real experience working across cultures and languages with international professionals, and something rare: you will have watched your own assumptions meet the people who have to live with them — and you will know which ones survived.</p>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">People</span>
+      <h2 class="sec">Who's building this</h2>
+      <div class="peoplegrid">
+        <div class="person"><div class="p-n">Jim Nelson</div><div class="p-r">Co-director · technical lead · GEOGLOWS PI · Asia team</div></div>
+        <div class="person"><div class="p-n">Andrew South</div><div class="p-r">Co-director · social impact lead · serious game design</div></div>
+        <div class="person"><div class="p-n">Clifton Farnsworth</div><div class="p-r">Central America team lead · game framework</div></div>
+        <div class="person"><div class="p-n">James Halgren</div><div class="p-r">Central America team support</div></div>
+        <div class="person"><div class="p-n">Norm Jones</div><div class="p-r">Africa team (groundwater) — role in discussion</div></div>
+        <div class="person"><div class="p-n">Graduate mentors</div><div class="p-r">GEOGLOWS lab graduate students supporting teams and the game prototype</div></div>
+        <div class="person"><div class="p-n">BYU Communications</div><div class="p-r">Students and faculty documenting the program in the field</div></div>
+        <div class="person"><div class="p-n"><a class="org" href="https://kennedy.byu.edu/" target="_blank" rel="noopener">Kennedy Center</a></div><div class="p-r">Program administration: logistics, security, finances</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="students">
+    <div class="wrap">
+      <span class="eyebrow sec-eyebrow">For students</span>
+      <h2 class="sec">Who should apply</h2>
+      <div class="twocol">
+        <div class="panel riverline">
+          <h3>Engineering students</h3>
+          <ul>
+            <li>This is where hydrology stops being homework: validate forecasts against real records in basins you will visit, and build products a national forecaster may actually run.</li>
+            <li>We look for dedication and mastery first, then skills, passion, and eagerness to learn.</li>
+          </ul>
+        </div>
+        <div class="panel riverline">
+          <h3>Social impact, policy, business &amp; social science students</h3>
+          <ul>
+            <li>No hydrology background required. You will learn the core technical material with everyone else — and guide the work that decides whether any of it matters.</li>
+            <li>Familiarity with Ballard Center processes helps, as do language skills (Spanish, French, Thai).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta">
+        <h3>The shape of the cohort</h3>
+        <p>Roughly half technical, half social by design. Four to eight students per region; up to 24 total. Everyone comes willing to be the least knowledgeable person in the room about something — and to teach the rest of the team what they know.</p>
+        <p class="quiet">Application details and the interest form will be linked here when recruiting opens.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>International Challenges in Water Resources · BYU Winter 2027</div>
+    <div>Working draft · This page is the program's living record and will grow into its management home.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById('ensemble');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 51;
+  let W = 0, H = 0, dpr = 1, t0 = null, raf = null;
+
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  // Deterministic pseudo-random for stable member shapes
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let z = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
+      return ((z ^ z >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  const members = [];
+  for (let m = 0; m < N; m++) {
+    const rnd = mulberry(1000 + m * 77);
+    members.push({ bias: (rnd() - 0.45) * 1.6, wob: 0.4 + rnd() * 1.2, ph: rnd() * Math.PI * 2, ph2: rnd() * Math.PI * 2 });
+  }
+  const histRnd = mulberry(42);
+  const histNoise = [];
+  for (let i = 0; i < 200; i++) histNoise.push(histRnd() - 0.5);
+
+  function baseFlow(x) { // 0..1 → gentle seasonal signal
+    return 0.55 - 0.22 * Math.sin(x * 5.1) - 0.12 * Math.sin(x * 11.3 + 1.2);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(progress) {
+    ctx.clearRect(0, 0, W, H);
+    const split = W * 0.58;               // "today"
+    const yOf = v => H * 0.12 + (1 - v) * H * 0.72;
+    const river = css('--river') || '#1273A6';
+    const inkFaint = css('--ink-faint') || '#6B8492';
+    const amber = css('--amber') || '#C08A2E';
+
+    // faint grid
+    ctx.strokeStyle = css('--hairline') || '#D9E5EB';
+    ctx.lineWidth = 1;
+    for (let g = 1; g <= 3; g++) {
+      const gy = H * 0.12 + H * 0.72 * (g / 4);
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // retrospective (history)
+    ctx.strokeStyle = river; ctx.lineWidth = 2; ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    const histPts = 140;
+    for (let i = 0; i <= histPts; i++) {
+      const x = (i / histPts) * split;
+      const u = i / histPts;
+      const v = baseFlow(u) + histNoise[i % 200] * 0.05;
+      if (i === 0) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v));
+    }
+    ctx.stroke();
+
+    // "today" marker
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = amber; ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(split, H * 0.06); ctx.lineTo(split, H * 0.9); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = amber;
+    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.fillText('TODAY', split + 6, H * 0.12);
+
+    // ensemble fan
+    const v0 = baseFlow(1);
+    const fanW = W - split;
+    const fPts = 90;
+    for (let m = 0; m < N; m++) {
+      const mem = members[m];
+      ctx.strokeStyle = river;
+      ctx.globalAlpha = 0.13;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i <= fPts * progress; i++) {
+        const u = i / fPts;                    // 0..1 into forecast
+        const x = split + u * fanW;
+        const spread = Math.pow(u, 0.8);
+        const v = v0
+          + mem.bias * 0.28 * spread
+          + Math.sin(u * 6 + mem.ph) * 0.05 * mem.wob * spread
+          + Math.sin(u * 13 + mem.ph2) * 0.025 * mem.wob * spread;
+        if (i === 0) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v));
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // axis caption
+    ctx.fillStyle = inkFaint;
+    ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.fillText('1940', 4, H * 0.97);
+    ctx.fillText('+15 days', W - 56, H * 0.97);
+  }
+
+  function tick(ts) {
+    if (t0 === null) t0 = ts;
+    const p = Math.min((ts - t0) / 2400, 1);
+    draw(p < 1 ? (1 - Math.pow(1 - p, 3)) : 1);
+    if (p < 1) raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    resize();
+    if (reduced) { draw(1); return; }
+    t0 = null;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => { resize(); draw(1); });
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(1));
+  }
+  start();
+})();
+</script>
+
+</body>
+</html>
