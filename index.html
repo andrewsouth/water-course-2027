@@ -255,10 +255,20 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
 
   .quiet { color: var(--ink-faint); font-size: 14px; }
+
+  .matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; font-size: 14px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .matrix th, .matrix td { padding: 12px 14px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .matrix tr:last-child td, .matrix tr:last-child th { border-bottom: none; }
+  .matrix thead th { background: var(--surface-2); font-size: 13px; color: var(--ink); }
+  .matrix thead th span { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--river); }
+  .matrix tbody th { width: 22%; font-weight: 700; color: var(--ink); }
+  .matrix td { color: var(--ink-soft); }
+  .matrix td.lead { color: var(--ink); font-weight: 600; background: color-mix(in srgb, var(--amber-soft) 60%, transparent); }
+  .rcard ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .rcard ul li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
-
 
 <div class="draftbar"><span class="mono">WORKING DRAFT</span> · For co-director review · Not yet for distribution to hubs or students</div>
 
@@ -281,10 +291,11 @@
     <h1 class="title">International Challenges in Water Resources</h1>
     <p class="thesis">Every river on Earth now has a daily forecast, free for the world to use. The hard problem is the last mile: moving from a global forecast to a local decision that protects people. This course takes on that whole chain.</p>
     <div class="chips">
-      <span class="chip">Bangkok <span class="mono">·</span> Thailand</span>
       <span class="chip">Accra <span class="mono">·</span> Ghana</span>
-      <span class="chip">San José <span class="mono">·</span> Costa Rica</span>
-      <span class="chip">3 credits <span class="mono">·</span> MWF 4:00</span>
+      <span class="chip">Sula Valley <span class="mono">·</span> Honduras</span>
+      <span class="chip">Bangkok <span class="mono">·</span> Thailand</span>
+      <span class="chip">CE 439 / CFM 495R <span class="mono">·</span> 3 credits</span>
+      <span class="chip">Apply by Nov 1</span>
     </div>
   </div>
   <div class="wrap">
@@ -317,8 +328,47 @@
   <section id="course">
     <div class="wrap">
       <span class="eyebrow sec-eyebrow">The course</span>
-      <h2 class="sec">One cohort, two kinds of expertise, one serious game</h2>
-      <p class="lede">Engineers who know water and social-impact students who know people take the same course, because the problem requires both. The centerpiece is a serious game: a facilitated exercise in which the officials who issue and act on water-security decisions play through a realistic event using live forecast tools — under time pressure, with incomplete information, and with consequences that follow.</p>
+      <h2 class="sec">One cohort, two teams per student, three serious games</h2>
+      <p class="lede">Engineers who know water and social-impact students who know people take the same course, because the problem requires both. Every student belongs to <b>two teams at once</b>: a technical team that builds a shared GEOGLOWS tool and a serious game for training people to use it, and a regional team that adapts those tools to its hub's data and delivers them in country. Each game is a facilitated exercise in which the officials who issue and act on water-security decisions play through a realistic event using live forecast tools (under time pressure, with incomplete information, and with consequences that follow).</p>
+      <div class="cards3">
+        <div class="rcard">
+          <span class="tag">Technical team 1</span>
+          <h3>Streamflow verification &amp; bias correction</h3>
+          <div class="kv">How well do GEOGLOWS forecasts match observed streamflow in each pilot basin, and how can systematic errors be reduced before forecasts reach decision-makers?</div>
+          <ul>
+            <li>Match model reaches to national gauge networks.</li>
+            <li>Compute skill scores (KGE, NSE, bias ratios) against observed records.</li>
+            <li>Apply bias correction and document the improvement.</li>
+            <li>Build a shared data inventory and report for each country, and train hub staff to repeat the work.</li>
+          </ul>
+          <div class="game"><b>The game: Forecast Confidence and Decision Thresholds.</b> Agency staff decide whether to issue an advisory from a stream of forecasts of varying skill, and the debrief surfaces what information each agency needs before it will act.</div>
+        </div>
+        <div class="rcard">
+          <span class="tag">Technical team 2</span>
+          <h3>Flood inundation &amp; impact mapping</h3>
+          <div class="kv">From discharge to water level to flood depth to people affected: the full chain behind an impact-based warning.</div>
+          <ul>
+            <li>Convert GEOGLOWS discharge forecasts to stage with rating curves or regional hydraulic relationships.</li>
+            <li>Build flood maps for the pilot reaches.</li>
+            <li>Estimate exposed population (WorldPop), buildings, and infrastructure.</li>
+            <li>Produce impact-based forecast bulletins written for each country's agencies.</li>
+          </ul>
+          <div class="game"><b>The game: Flood Early Warning, Who Acts and When?</b> Players work through a sequence of impact-based forecasts under time pressure. Each region anchors it on a real flood (Hurricanes Eta and Iota in the Sula Valley, or a Kok basin flood in northern Thailand).</div>
+        </div>
+        <div class="rcard">
+          <span class="tag">Technical team 3</span>
+          <h3>Groundwater, drought &amp; water quality</h3>
+          <div class="kv">Longer-cycle water availability from satellite groundwater signals, plus low flows and water quality. Scoped with the hubs during the virtual phase.</div>
+          <ul>
+            <li>Analyze GRACE storage anomalies and, where data allow, build scenarios in Aquifer Analyst.</li>
+            <li>Compare groundwater signals with streamflow drought indicators and seasonal rainfall.</li>
+            <li>Pair water quality observations (turbidity, conductivity, dissolved oxygen) with low-flow periods.</li>
+            <li>Produce basin-level groundwater status bulletins.</li>
+          </ul>
+          <div class="game"><b>The game: Groundwater and Drought Decision-Making.</b> Water planners decide whether to issue drought advisories or restrict extraction during a modeled drought. Ghana anchors the scenario; the other regions adapt the stakes and agency roles.</div>
+        </div>
+      </div>
+      <p class="quiet">GEOGLOWS graduate students are embedded with each technical team for the more demanding analysis, and they stay engaged after travel to complete the technical reporting.</p>
       <div class="twocol">
         <div class="panel riverline">
           <h3>The technical thread</h3>
@@ -348,29 +398,43 @@
   <section id="regions">
     <div class="wrap">
       <span class="eyebrow sec-eyebrow">Regional teams</span>
-      <h2 class="sec">Three regions, three games, one shared framework</h2>
-      <p class="lede">The class begins as one cohort and divides in early February into three regional teams of four to eight students. Faculty build a common gameplay framework; each team adapts it to its region's hydrology, institutions, and priorities — then delivers it in person.</p>
+      <h2 class="sec">Three regions, one hub each, nine working cells</h2>
+      <p class="lede">Each regional team includes students from all three technical teams. It adapts the shared tools to its hub's data, runs stakeholder mapping and the Social Impact Cycle for its country, and delivers the in-country workshop. Every region works across all three themes, but each carries a <b>primary emphasis</b> matched to what its hub most needs and what its local data make possible.</p>
       <div class="cards3">
         <div class="rcard">
-          <span class="tag">Asia</span>
-          <h3>Flood early warning</h3>
-          <div class="game"><b>The game:</b> flood early-warning tools and flood mapping — playing out a warning chain the way Early Warnings for All imagines it.</div>
-          <div class="kv"><b>Hub partners:</b> <a class="org" href="https://www.icimod.org/" target="_blank" rel="noopener">ICIMOD</a> (Kathmandu) and <a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a> (Bangkok) — ADPC has already introduced GEOGLOWS to seven Thai national agencies.<br><b>Travel:</b> Bangkok, Thailand<br><b>Faculty lead:</b> Jim Nelson</div>
+          <span class="tag">West Africa · Ghana</span>
+          <h3>Drought, low flow, water quality &amp; groundwater</h3>
+          <div class="game">CERSGIS proposed water quality work alongside streamflow, and the data available here make groundwater the most natural fit. The team co-designs each game phase with CERSGIS staff, pre-tests the games with three partner agencies before the visit, and leads facilitation at the workshop.</div>
+          <div class="kv"><b>Hub partner:</b> <a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a> (Accra)<br><b>Pilot area:</b> to be set (possibly the Volta Basin)<br><b>Stakeholders:</b> Water Resources Commission, Hydrological Services, CERSGIS, and regional water user groups<br><b>Faculty lead:</b> to be confirmed</div>
         </div>
         <div class="rcard">
-          <span class="tag">Central America</span>
-          <h3>Water supply &amp; allocation</h3>
-          <div class="game"><b>The game:</b> HydroSOS status-and-outlook products applied to surface water allocation — longer-range forecasts meeting water-supply decisions.</div>
-          <div class="kv"><b>Hub partner:</b> <a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a> (Turrialba) — an intergovernmental research campus with 13 member countries.<br><b>Travel:</b> San José, Costa Rica<br><b>Faculty lead:</b> Clifton Farnsworth, with James Halgren</div>
+          <span class="tag">Central America · Honduras</span>
+          <h3>Streamflow validation &amp; bias correction</h3>
+          <div class="game">CATIE frames this pilot as the first step in a regional roadmap, so the team maps the institutional landscape across eight SICA countries: Honduras, Guatemala, El Salvador, Nicaragua, Costa Rica, Panama, Belize, and the Dominican Republic.</div>
+          <div class="kv"><b>Hub partner:</b> <a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a><br><b>Pilot area:</b> Gulf of Honduras and the Sula Valley<br><b>Faculty lead:</b> Clifton Farnsworth, with James Halgren</div>
         </div>
         <div class="rcard">
-          <span class="tag">Africa</span>
-          <h3>Long-range trends &amp; groundwater</h3>
-          <div class="game"><b>The game:</b> HydroSOS plus groundwater mapping — longer-range trends supporting resilience decisions, built on GEOGLOWS groundwater tools like the <a href="https://apps.geoglows.org/grace-anomalies" target="_blank" rel="noopener">GRACE Regional Analyst</a> (flood mapping for resiliency planning also under consideration).</div>
-          <div class="kv"><b>Hub partners:</b> <a class="org" href="https://www.cse.sn/" target="_blank" rel="noopener">CSE</a> (Dakar), <a class="org" href="https://alliancebioversityciat.org/" target="_blank" rel="noopener">CIAT</a> (Nairobi), <a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a> (Accra).<br><b>Travel:</b> Accra, Ghana<br><b>Faculty lead:</b> to be confirmed</div>
+          <span class="tag">Southeast Asia · Thailand</span>
+          <h3>Flood inundation &amp; impact mapping</h3>
+          <div class="game">ADPC's priority is the full chain from discharge to water level to flood depth to people affected. The team handles data preparation, impact layers, workshop facilitation, and engagement with Thai agencies, with ADPC convening the national disaster management system. A parallel ICIMOD pilot could run alongside on a shared protocol.</div>
+          <div class="kv"><b>Hub partner:</b> <a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a> (Bangkok)<br><b>Pilot area:</b> Kok and Tapi basins<br><b>Stakeholders:</b> ADPC, HII, RID, and Esri Thailand<br><b>Faculty lead:</b> Jim Nelson</div>
         </div>
       </div>
-      <p class="quiet">Team assignments balance preference, skills, language, and project fit. Working languages across the hubs include English, Spanish, French, and Thai; language ability helps on some teams but is not required.</p>
+      <h3 style="font-size:22px;font-weight:600;margin:40px 0 6px">How the teams fit together</h3>
+      <p class="quiet" style="margin:0 0 14px">Every student sits in one cell. Each cell produces a technical element for the whole cohort and a localized product for its hub. Shaded cells mark each region's primary emphasis.</p>
+      <div class="tablewrap">
+        <table class="matrix">
+          <thead>
+            <tr><th></th><th><span>West Africa</span>Ghana · CERSGIS</th><th><span>Central America</span>Honduras · CATIE</th><th><span>Southeast Asia</span>Thailand · ADPC</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Team 1: Streamflow &amp; bias correction</th><td>Ghana streamflow verification</td><td class="lead">Honduras streamflow verification</td><td>Thailand streamflow verification</td></tr>
+            <tr><th scope="row">Team 2: Flood inundation &amp; impact</th><td>Ghana flood extent maps and a game scenario anchored on the pilot basin</td><td>Honduras flood maps anchored on Eta and Iota</td><td class="lead">Thailand depth-and-impact maps and a game scenario for ADPC</td></tr>
+            <tr><th scope="row">Team 3: Groundwater, drought &amp; water quality</th><td class="lead">Ghana GRACE analysis, Aquifer Analyst, and the drought decision game scenario</td><td>Honduras GRACE analysis for the Sula Valley and a drought advisory</td><td>Thailand GRACE analysis and regional groundwater context for ADPC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="quiet">Every regional team also carries stakeholder mapping, the Social Impact Cycle, vulnerability and exposure overlays, workshop logistics, and a technical and impact report. Team sizes and assignments are set once acceptances are known. Working languages are English, Spanish, and Thai, with hubs arranging translation where needed; language ability helps but isn't required. All products are labeled as research tools, not operational warning systems.</p>
     </div>
   </section>
 
@@ -381,12 +445,9 @@
       <p class="lede">In 2025 the twenty-year NASA–USAID SERVIR program became the SERVIR Global Collaborative: an alliance of independent, regionally owned hubs, continuing the same mission under local leadership. That transition is not a footnote — it is the course's central lesson about local ownership, happening in real time.</p>
       <div class="partnerrow">
         <div class="partner"><div class="p-w">NETWORK</div><div class="p-n"><a class="org" href="https://www.servirglobal.net/" target="_blank" rel="noopener">SERVIR Global Collaborative</a></div><div class="p-d">Hub-led alliance across 50+ countries; <a href="https://sig-nal.org/" target="_blank" rel="noopener">SIG-NAL</a> serves as Global Secretariat. Water security is a core service domain.</div></div>
-        <div class="partner"><div class="p-w">HUB · ASIA</div><div class="p-n"><a class="org" href="https://www.icimod.org/" target="_blank" rel="noopener">ICIMOD</a></div><div class="p-d">Intergovernmental centre of 8 Himalayan countries. Its Streamflow Prediction Tool was co-developed with BYU; national forecasters in Nepal and Bangladesh use it operationally.</div></div>
-        <div class="partner"><div class="p-w">HUB · ASIA</div><div class="p-n"><a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a></div><div class="p-d">Treaty-based disaster preparedness center in Bangkok; ran SERVIR's Mekong and Southeast Asia programs; works with the Mekong River Commission on flood forecasting.</div></div>
-        <div class="partner"><div class="p-w">HUB · AMERICAS</div><div class="p-n"><a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a></div><div class="p-d">Tropical research and graduate campus in Costa Rica; hosted the launch of SERVIR Central America; deep watershed-management expertise.</div></div>
-        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://www.cse.sn/" target="_blank" rel="noopener">CSE</a></div><div class="p-d">Senegal's ecological monitoring centre; runs <a href="https://wendou.cse.sn/en" target="_blank" rel="noopener">WENDOU</a>, live satellite monitoring of 1,300+ pastoral water points; Green Climate Fund accredited.</div></div>
-        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a></div><div class="p-d">University of Ghana's remote sensing centre; SERVIR West Africa's land-use lead with a strong training track record.</div></div>
-        <div class="partner"><div class="p-w">HUB · AFRICA</div><div class="p-n"><a class="org" href="https://alliancebioversityciat.org/" target="_blank" rel="noopener">CIAT / Alliance</a></div><div class="p-d">The Alliance of Bioversity International and CIAT, partner institution for Eastern &amp; Southern Africa (Nairobi).</div></div>
+        <div class="partner"><div class="p-w">HUB · WEST AFRICA</div><div class="p-n"><a class="org" href="https://cersgis.org/" target="_blank" rel="noopener">CERSGIS</a></div><div class="p-d">University of Ghana's remote sensing centre; SERVIR West Africa's land-use lead with a strong training track record. Hosts the Ghana team.</div></div>
+        <div class="partner"><div class="p-w">HUB · CENTRAL AMERICA</div><div class="p-n"><a class="org" href="https://www.catie.ac.cr/en/" target="_blank" rel="noopener">CATIE</a></div><div class="p-d">Tropical research and graduate institution; hosted the launch of SERVIR Central America; deep watershed-management expertise. Hosts the Honduras pilot as the first step in a regional roadmap.</div></div>
+        <div class="partner"><div class="p-w">HUB · SOUTHEAST ASIA</div><div class="p-n"><a class="org" href="https://www.adpc.net/" target="_blank" rel="noopener">ADPC</a></div><div class="p-d">Treaty-based disaster preparedness center in Bangkok; ran SERVIR's Mekong and Southeast Asia programs; has already introduced GEOGLOWS to seven Thai national agencies. Hosts the Thailand team.</div></div>
         <div class="partner"><div class="p-w">GLOBAL</div><div class="p-n"><a class="org" href="https://wmo.int/" target="_blank" rel="noopener">WMO</a></div><div class="p-d"><a href="https://wmo.int/activities/early-warnings-all" target="_blank" rel="noopener">Early Warnings for All</a> (universal coverage by end-2027), <a href="https://wmo.int/activities/hydrosos" target="_blank" rel="noopener">HydroSOS</a> (status &amp; outlooks — already integrating GEOGLOWS data), and <a href="https://wmo.int/activities/wmo-hydrological-observing-system-whos" target="_blank" rel="noopener">WHOS</a> (data exchange).</div></div>
         <div class="partner"><div class="p-w">CAMPUS</div><div class="p-n"><a class="org" href="https://ballardcenter.byu.edu/" target="_blank" rel="noopener">Ballard Center for Social Impact</a></div><div class="p-d">BYU's home for social innovation; source of the Social Impact Cycle and the Do Good. Better. curriculum.</div></div>
         <div class="partner"><div class="p-w">CAMPUS</div><div class="p-n"><a class="org" href="https://kennedy.byu.edu/" target="_blank" rel="noopener">Kennedy Center</a></div><div class="p-d">Administers all BYU international study programs: logistics, security, and finances, plus cultural preparation.</div></div>
@@ -487,6 +548,38 @@
       <h2 class="sec">Deliver the workshop. Meet the people you built it for.</h2>
       <p class="lede">April 26 to May 6, each team travels with its faculty lead to its region. The aspiration: the hub gathers its stakeholders — the agencies and officials it exists to support — and runs a training built around your game, with your team facilitating alongside hub staff. Then several days experiencing the country and culture, guided by your hosts.</p>
       <p>You come home with sharper technical skills, real experience working across cultures and languages with international professionals, and something rare: you will have watched your own assumptions meet the people who have to live with them — and you will know which ones survived.</p>
+      <div class="twocol">
+        <div class="panel riverline">
+          <h3>Eleven days on the ground</h3>
+          <p class="quiet" style="margin:0 0 8px">The same plan for all three teams. Program days fall Wednesday to Friday, when agency staff can attend.</p>
+          <div class="ph-body tablewrap" style="padding:0"><table>
+            <tr><td class="d">Mon Apr 26</td><td>Depart the US. The Honduras team lands this evening.</td></tr>
+            <tr><td class="d">Tue Apr 27</td><td>Bangkok and Accra teams land. A buffer day to rest and get oriented, with no commitments.</td></tr>
+            <tr><td class="d">Wed Apr 28</td><td class="milestone">Program 1: introductions at the hub, workshop setup, and a final rehearsal with hub staff</td></tr>
+            <tr><td class="d">Thu Apr 29</td><td class="milestone">Program 2: workshop day, delivering the serious game with hub partners and agency stakeholders</td></tr>
+            <tr><td class="d">Fri Apr 30</td><td class="milestone">Program 3: debrief and revisions with the hub, materials handoff, and next steps</td></tr>
+            <tr><td class="d">Sat May 1</td><td>Cultural day: a full-day excursion with local hosts</td></tr>
+            <tr><td class="d">Sun May 2</td><td>Church with a local congregation, then a quiet day</td></tr>
+            <tr><td class="d">Mon May 3</td><td>Cultural day: the long day trip (for example, Ayutthaya or Cape Coast)</td></tr>
+            <tr><td class="d">Tue May 4</td><td>Cultural day closer to base, then a farewell dinner with hub partners</td></tr>
+            <tr><td class="d">Wed May 5</td><td>Free day (in pairs or groups, per Kennedy Center policy)</td></tr>
+            <tr><td class="d">Thu May 6</td><td>Depart for home</td></tr>
+          </table></div>
+        </div>
+        <div class="panel amberline">
+          <h3>Who pays for what</h3>
+          <ul>
+            <li><b>Students</b> pay one program cost, the same for every team wherever it travels. It covers airfare (booked by the program through BYU Travel), hotel housing, and international health insurance.</li>
+            <li><b>Faculty directors:</b> the Google.org grant covers the faculty traveling with each team, so they add nothing to the student cost.</li>
+            <li><b>Hub partners</b> cover workshop and program costs, plus local transport on program days and to and from the airport.</li>
+          </ul>
+          <div class="stats" style="margin:16px 0 10px">
+            <div class="stat"><div class="n">$2,600–2,900</div><div class="l">program cost per student, any team</div></div>
+            <div class="stat"><div class="n">~$1,075</div><div class="l">Weidman Center scholarship for Fulton College engineering majors</div></div>
+          </div>
+          <p class="quiet" style="margin:0">Not included: tuition, personal expenses, and some meals. The cost is held down by the Weidman Center for Global Leadership, the Department of Civil and Construction Engineering, and Google.org. BYU tuition scholarships, Pell Grants, and study abroad scholarships can also apply. Source: the <a href="https://kennedy.byu.edu/isp-program/central-america-hydro-engineering" target="_blank" rel="noopener">Kennedy Center program page</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -523,14 +616,31 @@
           <h3>Social impact, policy, business &amp; social science students</h3>
           <ul>
             <li>No hydrology background required. You will learn the core technical material with everyone else — and guide the work that decides whether any of it matters.</li>
-            <li>Familiarity with Ballard Center processes helps, as do language skills (Spanish, French, Thai).</li>
+            <li>Familiarity with Ballard Center processes helps, as do language skills (Spanish or Thai).</li>
           </ul>
         </div>
       </div>
       <div class="cta">
         <h3>The shape of the cohort</h3>
         <p>Roughly half technical, half social by design. Four to eight students per region; up to 24 total. Everyone comes willing to be the least knowledgeable person in the room about something — and to teach the rest of the team what they know.</p>
-        <p class="quiet">Application details and the interest form will be linked here when recruiting opens.</p>
+      </div>
+      <div class="twocol">
+        <div class="panel riverline">
+          <h3>How to apply</h3>
+          <ul>
+            <li>Apply online through the <a href="https://kennedy.byu.edu/isp-program/central-america-hydro-engineering" target="_blank" rel="noopener">Kennedy Center</a> (nonrefundable $35 fee). Every complete application gets an interview, and decisions come by email.</li>
+            <li><b>Priority deadline: November 1, 2026.</b> Final deadline: December 1, 2026.</li>
+            <li>Open to BYU undergraduate and graduate students, 18 or older.</li>
+          </ul>
+        </div>
+        <div class="panel riverline">
+          <h3>Which course to register for</h3>
+          <ul>
+            <li><b>Civil engineering majors:</b> CE 439, Water Resources Study Abroad (3 credits, Winter 2027). It counts as a CE technical elective.</li>
+            <li><b>All other majors:</b> CFM 495R, Global Projects (3 credits).</li>
+            <li>Helpful preparation: CE 232 (Fluid Mechanics), CE 331 (Hydrology), and GCI 300 (Do Good Better).</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
