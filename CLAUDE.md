@@ -13,7 +13,7 @@ The public site for **International Challenges in Water Resources** (BYU Winter 
 ## How to update
 
 1. Edit `index.html` here. It's a single self-contained page (inline CSS and JS).
-2. To refresh the artifact, publish the page without the outer wrapper: drop the first six lines (doctype, `<html>`, `<head>`, and the three metas), the `</head><body>` pair after `</style>`, and the closing `</body></html>`.
+2. To refresh the artifact, publish the page without the outer wrapper: drop everything before `<title>` (doctype, `<html>`, `<head>`, and the metas), the `</head><body>` pair after `</style>`, and the closing `</body></html>`.
 3. Commit and push. The site is public, so ask Andrew before pushing.
 
 ## Rules
